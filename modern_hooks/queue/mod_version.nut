@@ -35,9 +35,10 @@ local function msu_String_isInteger( _string )
 		local prerelease = ::Hooks.__msu_regexMatch(capture, _semverString, 2);
 		if (prerelease != null)
 			this.PreRelease = split(prerelease, ".")
-		local metadata = ::Hooks.__msu_regexMatch(capture, _semverString, 3);
-		if (metadata != null)
-			this.MetaData = split(metadata, ".");
+		// Squirrel's regexp never fills a group that follows one nested in (?:)
+		local plus = _semverString.find("+");
+		if (plus != null)
+			this.MetaData = split(_semverString.slice(plus + 1), ".");
 	}
 
 	function getShortVersionString()
